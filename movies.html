@@ -1,0 +1,131 @@
+<!-- DEVELOPER: Rachel Aravena, IS117-001, Fall 2025 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieCorner | Movies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .card-img-wrapper {
+            height: 280px;
+        }
+        
+        .ad-card .card-img-wrapper {
+            height: 400px; 
+        }
+        .ad-card {
+            border: none;
+            background: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        .ad-badge {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            background-color: #e50914; 
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: -2px 2px 5px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MovieCorner</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Top 10</a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="top10.html">Top 10 Favorites</a></li>   
+                            <li><a class="dropdown-item active" href="movies.html">Top 10 Movies </a></li>
+                            <li><a class="dropdown-item" href="shows.html">Top 10 TV Shows </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="gems.html">Hidden Gems</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendations.html">User Recommendations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search" style="margin-left: 15px;">
+                    <input class="form-control me-2" type="search" placeholder="Search Movies/Shows" aria-label="Search" style="width: 180px;">
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="page-header py-4">
+            <h1>Top 10 Movies List</h1>
+            <p class="mb-0">Detailed definitions and rankings of my favorite films.</p>
+        </div>
+
+        <div class="row g-5">
+            
+            <div class="col-lg-8">
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie1.jpg" alt="Interstellar"></div><div class="p-4"><h4 class="fw-bold text-primary">#1 Interstellar</h4><p class="small text-muted mb-0">An emotional journey through space exploring love, time, and sacrifice.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie2.jpg" alt="Inception"></div><div class="p-4"><h4 class="fw-bold text-primary">#2 Inception</h4><p class="small text-muted mb-0">A mind-bending sci-fi thriller about dreams within dreams and the power of belief.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie3.jpg" alt="Forrest Gump"></div><div class="p-4"><h4 class="fw-bold text-primary">#3 Forrest Gump</h4><p class="small text-muted mb-0">A man with a low IQ has accomplished great things in his life.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie4.jpg" alt="Fight Club"></div><div class="p-4"><h4 class="fw-bold text-primary">#4 Fight Club</h4><p class="small text-muted mb-0">An insomniac office worker crosses paths with a soap maker.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie5.jpg" alt="Pulp Fiction"></div><div class="p-4"><h4 class="fw-bold text-primary">#5 Pulp Fiction</h4><p class="small text-muted mb-0">Tales of violence and redemption intertwined in Los Angeles.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie6.jpg" alt="Schindler's List"></div><div class="p-4"><h4 class="fw-bold text-primary">#6 Schindler's List</h4><p class="small text-muted mb-0">Oskar Schindler becomes concerned for his Jewish workforce during WWII.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie7.jpg" alt="Dark Knight"></div><div class="p-4"><h4 class="fw-bold text-primary">#7 Dark Knight</h4><p class="small text-muted mb-0">A gripping superhero film that redefined moral conflict and chaos.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie8.jpg" alt="Godfather"></div><div class="p-4"><h4 class="fw-bold text-primary">#8 Godfather</h4><p class="small text-muted mb-0">A timeless classic about family, loyalty, and the high cost of power.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie9.jpg" alt="LOTR"></div><div class="p-4"><h4 class="fw-bold text-primary">#9 Lord of the Rings</h4><p class="small text-muted mb-0">A journey to destroy the powerful One Ring.</p></div></div></div>
+                    <div class="col"><div class="custom-card h-100"><div class="card-img-wrapper"><img src="images/movie10.jpg" alt="Shawshank"></div><div class="p-4"><h4 class="fw-bold text-primary">#10 Shawshank</h4><p class="small text-muted mb-0">Friendship and perseverance behind prison walls.</p></div></div></div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    
+                    <div class="custom-card ad-card shadow-lg mb-4">
+                        <div class="position-relative">
+                            <span class="ad-badge">In Theaters Now</span>
+                            <div class="card-img-wrapper" style="height: 400px;">
+                                <img src="images/card3.jpg" class="card-img-top" alt="Wicked Movie Poster">
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h3 class="fw-bold mb-2">Wicked</h3>
+                            <p class="text-muted mb-4">Discover the untold story of the witches of Oz. Experience the cinematic event of the year.</p>
+                            <a href="contact.html" class="btn btn-primary w-100 rounded-pill btn-lg">Get Tickets</a>
+                        </div>
+                    </div>
+
+                    <div class="custom-card p-4">
+                        <h5 class="fw-bold mb-3"><i class="fas fa-fire text-warning me-2"></i> Trending Now</h5>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item bg-transparent px-0">1. Interstellar</li>
+                            <li class="list-group-item bg-transparent px-0">2. The Dark Knight</li>
+                            <li class="list-group-item bg-transparent px-0">3. Inception</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 py-4 bg-dark text-white-50"><div class="container"><p class="mb-0">&copy; 2025 Rachel Aravena. | <a href="#" class="text-white-50">Terms of Service</a> | <a href="#" class="text-white-50">Privacy Statement</a></p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

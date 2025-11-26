@@ -1,0 +1,159 @@
+<!-- DEVELOPER: Rachel Aravena, IS117-001, Fall 2025 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieCorner | Shows</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MovieCorner</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Top 10</a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="top10.html">Favorites</a></li>
+                            <li><a class="dropdown-item" href="movies.html">Top 10 Movies List</a></li>
+                            <li><a class="dropdown-item active" href="shows.html">Top 10 TV Shows List</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="gems.html">Hidden Gems</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendations.html">User Recommendations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search" style="margin-left: 15px;">
+                    <input class="form-control me-2" type="search" placeholder="Search Movies/Shows" aria-label="Search" style="width: 180px;">
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="page-header">
+            <h1>Top 10 TV Shows List</h1>
+            <p>Binge-worthy series definitions and rankings.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+            
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show1.jpeg" alt="Breaking Bad"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#1 Breaking Bad</h5>
+                        <p class="small text-muted">A tense, masterful story about transformation and morality involving a high school teacher.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show2.jpeg" alt="GOT"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#2 Game of Thrones</h5>
+                        <p class="small text-muted">Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show3.jpeg" alt="Sopranos"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#3 The Sopranos</h5>
+                        <p class="small text-muted">New Jersey mob boss Tony Soprano deals with personal and professional issues in his home and business life.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show4.jpeg" alt="The Wire"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#4 The Wire</h5>
+                        <p class="small text-muted">The Baltimore drug scene, as seen through the eyes of drug dealers and law enforcement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show5.jpeg" alt="Avatar"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#5 Avatar: TLA</h5>
+                        <p class="small text-muted">A young boy known as the Avatar must master the four elemental powers to save the world.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show6.jpeg" alt="Friends"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#6 Friends</h5>
+                        <p class="small text-muted">Timeless comfort-watch about friendship, laughter, and life in New York City.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show7.jpeg" alt="Queen's Gambit"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#7 The Queen's Gambit</h5>
+                        <p class="small text-muted">Chess, brilliance, and self-discovery in a visually striking miniseries about an orphan prodigy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show8.jpeg" alt="Stranger Things"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#8 Stranger Things</h5>
+                        <p class="small text-muted">Nostalgia, friendship, and supernatural mystery perfectly combined in 1980s Indiana.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show9.jpeg" alt="The Crown"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#9 The Crown</h5>
+                        <p class="small text-muted">A stunning historical drama portraying the struggles of duty and identity of Queen Elizabeth II.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="custom-card">
+                    <div class="card-img-wrapper"><img src="images/show10.jpeg" alt="Chernobyl"></div>
+                    <div class="p-3">
+                        <h5 class="fw-bold text-primary">#10 Chernobyl</h5>
+                        <p class="small text-muted">In April 1986, an explosion at the Chernobyl nuclear power plant creates one of the world's worst man-made catastrophes.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 py-4 bg-dark text-white-50"><div class="container"><p class="mb-0">&copy; 2025 Rachel Aravena. | <a href="#" class="text-white-50">Terms of Service</a> | <a href="#" class="text-white-50">Privacy Statement</a></p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

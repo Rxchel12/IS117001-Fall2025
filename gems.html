@@ -1,0 +1,209 @@
+<!-- DEVELOPER: Rachel Aravena, IS117-001, Fall 2025 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieCorner | Hidden Gems</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* General card style */
+        .gem-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* Image container for height control and centering */
+        .image-container {
+            height: 100%; /* Ensures the column takes the full card height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f8f9fa; /* Light background */
+        }
+        .gem-poster {
+            max-height: 400px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block; /* To center the image correctly */
+        }
+        /* Text style */
+        .text-content {
+            padding: 30px;
+        }
+        .text-content h3 {
+            color: #e50914; /* Primary Red */
+            font-weight: 700;
+        }
+        .gem-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #e50914;
+            margin-right: 10px;
+        }
+        /* Style for quick form button */
+        .btn-primary {
+            background-color: #e50914;
+            border-color: #e50914;
+        }
+        .btn-primary:hover {
+            background-color: #c40712;
+            border-color: #c40712;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MovieCorner</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Top 10</a>
+                         <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="top10.html">Top 10 Favorites</a></li>   
+                            <li><a class="dropdown-item" href="movies.html">Top 10 Movies </a></li>
+                            <li><a class="dropdown-item" href="shows.html">Top 10 TV Shows </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="gems.html">Hidden Gems</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendations.html">User Recommendations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search" style="margin-left: 15px;">
+                    <input class="form-control me-2" type="search" placeholder="Search Movies/Shows" aria-label="Search" style="width: 180px;">
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="page-header py-4 bg-primary text-white text-center rounded-3 mb-5">
+            <h1 class="display-5 fw-bold">Hidden Gems</h1>
+            <p class="lead mb-0">Underrated masterpieces waiting to be found.</p>
+        </div>
+        
+        <div class="content-list">
+
+            <!-- Gem 1: Hunters Alone (Winter's Bone) -->
+            <div class="gem-card row g-0">
+                <div class="col-md-5 image-container">
+                    <!-- Centered Image -->
+                    <img src="images/gem1.jpg" class="gem-poster img-fluid" alt="Hunters Alone poster">
+                </div>
+                <div class="col-md-7 text-content">
+                    <span class="badge bg-secondary mb-2">Drama / Thriller</span>
+                    <h3 class="d-flex align-items-center"><span class="gem-number">#1</span> Hunters Alone (Winter's Bone)</h3>
+                    <p class="text-muted">Year: 2010 | Director: Debra Granik</p>
+                    <p>A beautiful and isolating thriller set in the snow, tracking an Ozark teenager who ventures into a dangerous criminal community to find her father and save her family from eviction. This film was crucial in launching the careers of Jennifer Lawrence and John Hawkes.</p>
+                </div>
+            </div>
+
+            <!-- Gem 2: When Life Gives you Tangerines -->
+            <div class="gem-card row g-0">
+                <div class="col-md-5 image-container">
+                    <!-- Centered Image -->
+                    <img src="images/gem2.jpg" class="gem-poster img-fluid" alt="When Life Gives you Tangerines poster">
+                </div>
+                <div class="col-md-7 text-content">
+                    <span class="badge bg-secondary mb-2">K-Drama / Romance</span>
+                    <h3 class="d-flex align-items-center"><span class="gem-number">#2</span> When Life Gives you Tangerines</h3>
+                    <p class="text-muted">Year: 2024 (Series) | Director: Kim Won-suk</p>
+                    <p>A touching Korean drama about love, life, and Jeju Island. The story follows two young people, Ae-soon, a rebel with a difficult life, and Gwan-sik, a quiet and serious boy, as they struggle to find their way in the world.</p>
+                </div>
+            </div>
+
+            <!-- Gem 3: Sunshine -->
+            <div class="gem-card row g-0">
+                <div class="col-md-5 image-container">
+                    <!-- Centered Image -->
+                    <img src="images/gem3.jpg" class="gem-poster img-fluid" alt="Sunshine poster">
+                </div>
+                <div class="col-md-7 text-content">
+                    <span class="badge bg-secondary mb-2">Sci-Fi / Adventure</span>
+                    <h3 class="d-flex align-items-center"><span class="gem-number">#3</span> Sunshine</h3>
+                    <p class="text-muted">Year: 2007 | Director: Danny Boyle</p>
+                    <p>Danny Boyle's sci-fi epic about re-igniting the sun to save humanity. A visually stunning and psychologically intense journey into deep space, where a crew of astronauts face solitude, fear, and madness. An underrated gem.</p>
+                </div>
+            </div>
+
+            <!-- Gem 4: Prisoners (Now using gem4.jpg) -->
+            <div class="gem-card row g-0">
+                <div class="col-md-5 image-container">
+                    <!-- Centered Image -->
+                    <img src="images/gem4.jpg" class="gem-poster img-fluid" alt="Prisoners poster">
+                </div>
+                <div class="col-md-7 text-content">
+                    <span class="badge bg-secondary mb-2">Mystery / Crime</span>
+                    <h3 class="d-flex align-items-center"><span class="gem-number">#4</span> Prisoners</h3>
+                    <p class="text-muted">Year: 2013 | Director: Denis Villeneuve</p>
+                    <p>When two young girls disappear, Keller Dover (Hugh Jackman) takes the law into his own hands while Detective Loki (Jake Gyllenhaal) leads the search. It is a dark, tense, and morally ambiguous film that will keep you on the edge of your seat.</p>
+                </div>
+            </div>
+
+            <!-- Gem 5: Arrival (Now using gem5.jpg) -->
+            <div class="gem-card row g-0">
+                <div class="col-md-5 image-container">
+                    <!-- Centered Image -->
+                    <img src="images/gem5.jpg" class="gem-poster img-fluid" alt="Arrival poster">
+                </div>
+                <div class="col-md-7 text-content">
+                    <span class="badge bg-secondary mb-2">Sci-Fi / Drama</span>
+                    <h3 class="d-flex align-items-center"><span class="gem-number">#5</span> Arrival</h3>
+                    <p class="text-muted">Year: 2016 | Director: Denis Villeneuve</p>
+                    <p>A contemplative science fiction film about a linguist who is recruited by the military to try and communicate with aliens who have arrived on Earth in 12 spaceships. This "gem" focuses on language and time, offering an emotional and profound experience.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extra section at the bottom (CTA with embedded form) -->
+        <div class="custom-card p-5 my-5 bg-light rounded-3">
+            <h4 class="fw-bold text-center">Quickly Recommend a Gem</h4>
+            <p class="text-muted text-center mb-4">Got a quick suggestion? Enter the title below and continue to the full form!</p>
+            <form action="recommendations.html" method="GET">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-md-5">
+                        <label for="quickTitle" class="form-label visually-hidden">Title</label>
+                        <input type="text" class="form-control rounded-pill" id="quickTitle" name="title" placeholder="Movie or Show Title" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="quickType" class="form-label visually-hidden">Type</label>
+                        <select class="form-select rounded-pill" id="quickType" name="type" required>
+                            <option value="">Type...</option>
+                            <option value="movie">Movie</option>
+                            <option value="show">TV Show</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" class="btn btn-primary rounded-pill">
+                            Go to Full Form <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 py-4 bg-dark text-white-50"><div class="container"><p class="mb-0">&copy; 2025 Rachel Aravena. | <a href="#" class="text-white-50">Terms of Service</a> | <a href="#" class="text-white-50">Privacy Statement</a></p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

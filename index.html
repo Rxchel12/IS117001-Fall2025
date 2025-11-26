@@ -1,0 +1,526 @@
+<!-- DEVELOPER: Rachel Aravena, IS117-001, Fall 2025 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieCorner | Movies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+       
+
+        /* Hero Banner Styling */
+        .hero-banner {
+            /* Integrated image with gradient overlay for richer color */
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('images/hero1.jpg') no-repeat center center; 
+            background-size: cover;
+            position: relative;
+            color: #ffffff;
+            padding: 120px 20px;
+            border-radius: 25px; /* More rounded */
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        .hero-banner h1 { 
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 900; 
+            text-shadow: 0 5px 15px rgba(0,0,0,0.7); 
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-button {
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            border: none;
+            box-shadow: 0 0 20px rgba(106, 17, 203, 0.7); /* Subtle glow */
+            transition: all 0.4s ease;
+        }
+        .hero-button:hover {
+            box-shadow: 0 0 35px rgba(37, 117, 252, 1);
+            transform: translateY(-3px) scale(1.02);
+            background-image: linear-gradient(to right, #2575fc 0%, #6a11cb 100%); /* Reverse gradient on hover */
+        }
+        
+        /* 2. Info Card Styling (Categories) */
+        .info-card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 40px 30px; 
+            text-align: center; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); 
+            transition: all 0.3s ease; 
+            height: 100%; 
+            border: 3px solid transparent; 
+        }
+        .info-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 50px rgba(106, 17, 203, 0.3); 
+            border-color: #2575fc; /* Solid blue border on hover */
+        }
+        .info-card .icon { 
+            font-size: 4rem; 
+            margin-bottom: 20px; 
+            /* Gradient Icon Text */
+            background-image: linear-gradient(45deg, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            background-clip: text; /* Standard property added */
+            -webkit-text-fill-color: transparent;
+        }
+        .info-card .btn-primary { 
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .info-card .btn-primary:hover { 
+            background-image: linear-gradient(to right, #2575fc 0%, #6a11cb 100%); 
+        }
+        
+        /* 3. Reviews Section Styling */
+        .review-section {
+            background-image: linear-gradient(135deg, #e6e6ff, #f2f2ff); /* Soft purple/blue background */
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .review-card { 
+            border-left: 5px solid #6a11cb; 
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        .review-card .rating i {
+            color: #FFC107; /* Star color */
+        }
+        
+        /* 4. Horizontal Carousel Styling */
+        .scroll-container {
+            position: relative;
+            padding-left: 20px; 
+            padding-right: 20px;
+            background: #ffffff; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); 
+            border-radius: 25px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        
+        .scrolling-wrapper {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto; 
+            -webkit-overflow-scrolling: touch;
+            gap: 30px; /* Increased gap */
+            padding: 10px 0 20px 0;
+            scroll-behavior: smooth; 
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        .scrolling-wrapper::-webkit-scrollbar { display: none; }
+        
+        .scroll-card {
+            flex: 0 0 auto; 
+            width: 280px; /* Adjusted card width */
+            border-radius: 15px; 
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .scroll-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(106, 17, 203, 0.3);
+        }
+
+        .scroll-card img {
+            width: 100%;
+            height: 250px; /* Taller images */
+            object-fit: cover; 
+            border-radius: 15px 15px 0 0; 
+        }
+        
+        /* Arrow Button Styling */
+        .scroll-arrow {
+            position: absolute;
+            top: 55%; /* Adjusted for better centering */
+            transform: translateY(-50%);
+            z-index: 10;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            padding: 15px 10px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .scroll-arrow:hover { background-color: #2575fc; }
+        #left-arrow { left: 5px; }
+        #right-arrow { right: 5px; }
+        
+        @media (max-width: 768px) { 
+            .scroll-card { width: 75vw; min-width: 250px; }
+            .scroll-container { padding: 0; }
+            .scroll-arrow { display: none; } 
+        }
+
+        /* 5. New Quick Search Section Styling */
+        .quick-search-section {
+            background-image: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%); /* Vibrant gradient background */
+            color: white;
+            padding: 60px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(37, 117, 252, 0.4);
+        }
+        .quick-search-section h2 { font-weight: 800; }
+        .quick-search-section p { font-size: 1.1rem; opacity: 0.9; }
+        .quick-search-section .btn-light {
+            color: #6a11cb;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .quick-search-section .btn-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    
+        <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MovieCorner</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Top 10</a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="top10.html">Top 10 Favorites</a></li>   
+                            <li><a class="dropdown-item" href="movies.html">Top 10 Movies </a></li>
+                            <li><a class="dropdown-item" href="shows.html">Top 10 TV Shows </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="gems.html">Hidden Gems</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendations.html">User Recommendations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search" style="margin-left: 15px;">
+                    <input class="form-control me-2" type="search" placeholder="Search Movies/Shows" aria-label="Search" style="width: 180px;">
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container" style="margin-top: 80px;">
+        <!-- HERO BANNER (Enhanced with richer background and glowing button) -->
+        <div class="hero-banner mb-5">
+            <div class="hero-content">
+                <h1 class="animate__animated animate__fadeInDown">Welcome to MovieCorner! 🍿🎉</h1>
+                <p class="animate__animated animate__fadeInUp lead">Your friendly spot for discovering hidden gems and the absolute best in movies and TV shows. Stop scrolling, start watching!</p>
+                <!-- Bootstrap Button -->
+                <a href="#featured-content" class="btn btn-lg mt-4 fw-bold shadow-lg rounded-pill px-5 hero-button">Start Exploring <i class="fas fa-arrow-down ms-2"></i></a>
+            </div>
+        </div>
+        
+        <!-- FEATURED CONTENT HORIZONTAL SCROLLING GALLERY (Styling applied to wrapper and cards) -->
+        <section id="featured-content" class="mb-5">
+            <h2 class="text-center fw-bold mb-4 text-dark"><span class="gradient-text">Featured Picks</span> of the Week</h2>
+            
+            <div class="scroll-container mx-auto">
+                
+                <!-- Left Arrow Button -->
+                <button class="scroll-arrow" id="left-arrow" aria-label="Scroll Left">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <!-- Scrolling Content Wrapper -->
+                <div class="scrolling-wrapper" id="carousel-wrapper">
+                    
+                    <!-- Card 1: The Notebook (All cards updated with better padding/look) -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor5.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/A020F0/ffffff?text=The+Notebook';" class="card-img-top" alt="The Notebook Movie">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">The Notebook ❤️</h5>
+                            <p class="text-muted small card-text">A timeless tale of enduring love.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Lord of the Rings -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/58370A/ffffff?text=The+Lord+of+the+Rings';" class="card-img-top" alt="The Lord of the Rings">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">The Lord of the Rings 💍</h5>
+                            <p class="text-muted small card-text">The greatest fantasy saga. Ever.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: Avatar: The Last Airbender -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/00BFFF/ffffff?text=Avatar+The+Last+Airbender';" class="card-img-top" alt="Avatar: The Last Airbender TV Show">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Avatar: Airbender 💨</h5>
+                            <p class="text-muted small card-text">Animated masterpiece with complex characters.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 4: Forrest Gump -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/FF0000/ffffff?text=Forrest+Gump';" class="card-img-top" alt="Forrest Gump Movie">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Forrest Gump 🏃‍♂️</h5>
+                            <p class="text-muted small card-text">Life is like a box of chocolates.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 5: When Life Gives You Tangerines -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/F8D701/000000?text=When+Life+Gives+You+Tangerines';" class="card-img-top" alt="When Life Gives You Tangerines K-Drama">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Tangerines 🍊</h5>
+                            <p class="text-muted small card-text">A beautiful, highly-rated K-Drama romance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Interstellar -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor6.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/404040/ffffff?text=Interstellar';" class="card-img-top" alt="Interstellar">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Interstellar 🚀</h5>
+                            <p class="text-muted small card-text">Mind-bending sci-fi epic.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 7: The Crown -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/hor7.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/D0A9A9/000000?text=The+Crown';" class="card-img-top" alt="The Crown">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">The Crown 👑</h5>
+                            <p class="text-muted small card-text">A detailed look at the British Monarchy.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 8: movie5.jpg - UPDATED TO PULP FICTION -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/movie5.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/45140A/ffffff?text=Pulp+Fiction';" class="card-img-top" alt="Pulp Fiction Movie Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Pulp Fiction 🚬</h5>
+                            <p class="text-muted small card-text">Quentin Tarantino's iconic non-linear crime story.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 9: movie6.jpg - Matches Epic Historical Drama -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/movie6.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/444444/E0E0E0?text=The+Golden+Age';" class="card-img-top" alt="The Golden Age Movie Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Schindler's List ⚜️</h5>
+                            <p class="text-muted small card-text">A powerful, essential historical drama.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 10: show7.jpeg - Updated to match The Queen's Gambit poster -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/show7.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/F08080/ffffff?text=The+Queens+Gambit';" class="card-img-top" alt="The Queen's Gambit TV Show Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">The Queen's Gambit ♟️</h5>
+                            <p class="text-muted small card-text">A dazzling look into the world of professional chess.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 11: show8.jpeg - Matches minimalist mystery -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/show8.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/4A148C/ffffff?text=Echoes+of+Silence';" class="card-img-top" alt="Echoes of Silence TV Show Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Stranger Things 🤫</h5>
+                            <p class="text-muted small card-text">80s sci-fi horror, nostalgic hit.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 12: show10.jpeg - Matches bright comedy-drama -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/show10.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/000000/00FF00?text=Blue+Skies';" class="card-img-top" alt="Blue Skies TV Show Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Chernobyl  ☢️</h5>
+                            <p class="text-muted small card-text">Intense historical miniseries on disaster.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 13: card2.jpg - Matches sci-fi adventure -->
+                    <div class="scroll-card card p-3 border-0 bg-light">
+                        <img src="images/card2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x250/FF4500/000000?text=Rogue+Planet';" class="card-img-top" alt="Rogue Planet Movie Poster">
+                        <div class="card-body p-0 pt-3 text-center">
+                            <h5 class="fw-bold mb-1 card-title">Nobody Wants This 💔</h5>
+                            <p class="text-muted small card-text">Highly anticipated new romantic comedy.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Arrow Button -->
+                <button class="scroll-arrow" id="right-arrow" aria-label="Scroll Right">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        
+        <section class="py-5">
+            <h2 class="text-center fw-bold mb-5 text-dark">Explore Our <span class="gradient-text">Top Categories</span></h2>
+            <div class="row g-4">
+                <!-- Bootstrap Grid: Categories (Enhanced with Gradient Icons and Hover) -->
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="icon"><i class="fas fa-trophy"></i></div>
+                        <h4>The Absolute Best</h4>
+                        <p class="text-muted">Dive into our meticulously curated Top 10 lists for both movies and TV shows. We only feature the highest-rated, most impactful content.</p>
+                        <a href="top10.html" class="btn btn-primary rounded-pill px-4 mt-2">View Top Lists</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                        <h4>Underrated Discoveries</h4>
+                        <p class="text-muted">Tired of the usual? Explore our 'Hidden Gems'—lesser-known masterpieces and critically acclaimed titles that deserve a wider audience.</p>
+                        <a href="gems.html" class="btn btn-primary rounded-pill px-4 mt-2">Find Gems</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h4>Community Recommendations</h4>
+                        <p class="text-muted">See what real fans are watching! Our 'User Recs' section is fueled by submissions from our vibrant community of movie lovers.</p>
+                        <a href="recommendations.html" class="btn btn-primary rounded-pill px-4 mt-2">Share Yours</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Quick Search/Call to Action (Added "More Things") -->
+        <section class="quick-search-section text-center my-5">
+            <h2 class="mb-3 text-white">Looking for something specific?</h2>
+            <p class="lead mb-4">Jump straight into a category or search for recommendations!</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <a href="movies.html" class="btn btn-light rounded-pill btn-lg px-5">
+                    <i class="fas fa-film me-2"></i> Explore Movies
+                </a>
+                <a href="shows.html" class="btn btn-light rounded-pill btn-lg px-5">
+                    <i class="fas fa-tv me-2"></i> Explore TV Shows
+                </a>
+            </div>
+        </section>
+
+
+        <!-- REVIEWS SECTION (Enhanced with Soft Background and Better Cards) -->
+        <section class="py-5 review-section mb-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5 text-dark">What Our <span class="gradient-text">Community</span> Says (4 Reviews)</h2>
+                <!-- Bootstrap Grid -->
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="review-card">
+                            <div class="rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="fst-italic text-muted">"MovieCorner is my new go-to. I finally stopped wasting time scrolling on Netflix and found two incredible movies I'd never heard of!"</p>
+                            <span class="author fw-bold">— Maria S.</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="review-card">
+                            <div class="rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                            <p class="fst-italic text-muted">"The Top 10 lists are constantly updated and always spot-on. It's clear a lot of care goes into the curation. Highly recommended!"</p>
+                            <span class="author fw-bold">— David L.</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="review-card">
+                            <div class="rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="fst-italic text-muted">"I love the User Recs section! It makes finding something new feel collaborative and fun. Great community, great site design."</p>
+                            <span class="author fw-bold">— Alex T.</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="review-card">
+                            <div class="rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="fst-italic text-muted">"Fantastic resource for movie buffs. The Hidden Gems section alone is worth the visit. Clean, fast, and easy to use."</p>
+                            <span class="author fw-bold">— Jessica K.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- Bootstrap Footer -->
+    <footer class="text-center mt-5 py-4 bg-dark text-white-50"><div class="container"><p class="mb-0">&copy; 2025 Rachel Aravena. | <a href="#" class="text-white-50">Terms of Service</a> | <a href="#" class="text-white-50">Privacy Statement</a></p></div></footer>
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('carousel-wrapper');
+            const leftArrow = document.getElementById('left-arrow');
+            const rightArrow = document.getElementById('right-arrow');
+            
+            // Defines the scroll amount (e.g., width of two cards + gap)
+            // Card width (280px) + Gap (30px) * 2 = 620
+            const scrollDistance = 620; 
+
+            // Function to scroll the wrapper left
+            leftArrow.addEventListener('click', () => {
+                wrapper.scrollLeft -= scrollDistance;
+            });
+
+            // Function to scroll the wrapper right
+            rightArrow.addEventListener('click', () => {
+                wrapper.scrollLeft += scrollDistance;
+            });
+            
+            // Optional: Hide/Show arrows based on scroll position (better UX)
+            const updateArrowVisibility = () => {
+                // Check if scroll is at the beginning
+                if (wrapper.scrollLeft === 0) {
+                    leftArrow.style.opacity = '0.5';
+                    leftArrow.disabled = true;
+                } else {
+                    leftArrow.style.opacity = '1';
+                    leftArrow.disabled = false;
+                }
+
+                // Check if scroll is at the end (with a small tolerance)
+                // Use scrollWidth - clientWidth to find the max scrollable area
+                const maxScrollLeft = wrapper.scrollWidth - wrapper.clientWidth;
+                const isAtEnd = wrapper.scrollLeft >= maxScrollLeft - 5; // -5 for tolerance
+
+                if (isAtEnd) {
+                    rightArrow.style.opacity = '0.5';
+                    rightArrow.disabled = true;
+                } else {
+                    rightArrow.style.opacity = '1';
+                    rightArrow.disabled = false;
+                }
+            };
+            
+            // Update visibility on initial load and on scroll
+            wrapper.addEventListener('scroll', updateArrowVisibility);
+            
+            // Use a slight delay for initial check to ensure layout calculations are done
+            setTimeout(updateArrowVisibility, 100); 
+        });
+    </script>
+</body>
+</html>

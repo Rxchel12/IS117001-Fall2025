@@ -1,0 +1,336 @@
+<!-- DEVELOPER: Rachel Aravena, IS117-001, Fall 2025 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieCorner | User Recommendations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- Styles for the displayed recommendations list (similar to gems) --- */
+        .gem-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .image-container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        /* Placeholder images for user recommendations */
+        .rec-poster {
+            max-height: 250px;
+            max-width: 100%;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+        }
+        .text-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .text-content h3 {
+            color: #e50914;
+            font-weight: 700;
+        }
+        .custom-quote {
+            border-left: 5px solid #e50914;
+            padding-left: 15px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* --- Styles for the Submission Form Section --- */
+        .form-section {
+            background-color: #f1f3f5; /* Light background to visually separate the form */
+            padding: 60px 0;
+            margin-top: 80px;
+            border-top: 1px solid #dee2e6;
+        }
+        .form-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #e50914;
+            box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+        }
+        .btn-primary {
+            background-color: #e50914;
+            border-color: #e50914;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #c40712;
+            border-color: #c40712;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MovieCorner</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Top 10</a>
+                         <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="top10.html">Top 10 Favorites</a></li>   
+                            <li><a class="dropdown-item" href="movies.html">Top 10 Movies </a></li>
+                            <li><a class="dropdown-item" href="shows.html">Top 10 TV Shows </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="gems.html">Hidden Gems</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="recommendations.html">User Recommendations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search" style="margin-left: 15px;">
+                    <input class="form-control me-2" type="search" placeholder="Search Movies/Shows" aria-label="Search" style="width: 180px;">
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container mt-4">
+        <div class="page-header py-4 bg-primary text-white text-center rounded-3 mb-5">
+            <h1 class="display-5 fw-bold">User Recommendations</h1>
+            <p class="lead mb-0">See what the community is watching this week.</p>
+        </div>
+        
+        <!-- ==================================== -->
+        <!-- START OF RECOMMENDATIONS LIST (Display Area) -->
+        <!-- ==================================== -->
+        <div class="content-list">
+
+            <!-- Example User Recommendation 1: The Queen's Gambit -->
+            <div class="gem-card row g-0">
+                <div class="col-md-4 image-container">
+                    <!-- USING show7.jpeg -->
+                    <img src="images/show7.jpeg" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e50914/ffffff?text=Show+Poster';" class="rec-poster img-fluid" alt="The Queen's Gambit Poster">
+                </div>
+                <div class="col-md-8 text-content">
+                    <span class="badge bg-secondary align-self-start mb-2">TV Show / Drama</span>
+                    <h3>The Queen's Gambit</h3>
+                    <p class="text-muted fw-bold">Recommended by: ChessMaster21</p>
+                    <blockquote class="blockquote custom-quote">
+                        <p class="mb-0 fs-6">"An incredibly stylish and engaging series, even if you don't play chess. Anya Taylor-Joy gives a compelling performance as Beth Harmon."</p>
+                    </blockquote>
+                    <p class="mt-3">Original Submission Date: 2025-10-15</p>
+                </div>
+            </div>
+
+            <!-- Example User Recommendation 2: The Notebook -->
+            <div class="gem-card row g-0">
+                <div class="col-md-4 image-container">
+                    <!-- USING user1.jpg -->
+                    <img src="images/user1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x300/000000/ffffff?text=Movie+Poster';" class="rec-poster img-fluid" alt="The Notebook Poster">
+                </div>
+                <div class="col-md-8 text-content">
+                    <span class="badge bg-secondary align-self-start mb-2">Movie / Romance</span>
+                    <h3>The Notebook</h3>
+                    <p class="text-muted fw-bold">Recommended by: RomanticGal</p>
+                    <blockquote class="blockquote custom-quote">
+                        <p class="mb-0 fs-6">"An unforgettable, passionate story about first love and the power of memory. A true tear-jerker that everyone should see at least once."</p>
+                    </blockquote>
+                    <p class="mt-3">Original Submission Date: 2025-11-26</p>
+                </div>
+            </div>
+            
+            <p class="text-center text-muted fst-italic pt-4">This section shows recent community submissions.</p>
+        </div>
+        <!-- ==================================== -->
+        <!-- END OF RECOMMENDATIONS LIST (Display Area) -->
+        <!-- ==================================== -->
+    </div>
+
+    <!-- ==================================== -->
+    <!-- START OF SUBMISSION FORM (Bottom Section) -->
+    <!-- ==================================== -->
+    <section class="form-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">Submit Your Recommendation</h2>
+                        <p class="text-muted">Help us discover the next underrated masterpiece! Fill out the form below to share your favorite.</p>
+                    </div>
+
+                    <div class="form-card">
+                        <form id="recommendationForm" action="#" method="POST">
+                            
+                            <h4 class="mb-4 text-center">Your Details</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="userName" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control rounded-pill" id="userName" placeholder="First Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="userEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control rounded-pill" id="userEmail" placeholder="name@example.com" required>
+                                    <div class="form-text">We'll only use this to contact you about your suggestion.</div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h4 class="mb-4 text-center">The Recommendation</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-8">
+                                    <label for="recTitle" class="form-label">Title of Movie or TV Show</label>
+                                    <!-- Added name attribute for URL parameter use -->
+                                    <input type="text" class="form-control rounded-pill" id="recTitle" name="title" placeholder="e.g., The Peanut Butter Falcon" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="recType" class="form-label">Type</label>
+                                    <!-- Added name attribute for URL parameter use -->
+                                    <select class="form-select rounded-pill" id="recType" name="type" required>
+                                        <option value="">Select Type...</option>
+                                        <option value="movie">Movie</option>
+                                        <option value="show">TV Show / Series</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <!-- TRANSLATED LABEL -->
+                                <label for="recDetails" class="form-label">Why do you recommend this marvel? (Details)</label>
+                                <!-- TRANSLATED PLACEHOLDER -->
+                                <textarea class="form-control rounded-3" id="recDetails" rows="5" placeholder="Tell us why this production is your favorite and why others should watch it (e.g., plot, unique style, stellar acting)." required></textarea>
+                                <!-- TRANSLATED HELPER TEXT -->
+                                <div class="form-text">Minimum 20 words suggested.</div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary rounded-pill btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i> Submit Recommendation
+                                </button>
+                            </div>
+
+                            <!-- Status Message Placeholder (Updated ID) -->
+                            <div id="statusMessage" class="alert mt-4 text-center d-none" role="alert">
+                                <!-- Message content inserted by JS -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================================== -->
+    <!-- END OF SUBMISSION FORM (Bottom Section) -->
+    <!-- ==================================== -->
+
+
+    <footer class="text-center mt-5 py-4 bg-dark text-white-50"><div class="container"><p class="mb-0">&copy; 2025 Rachel Aravena. | <a href="#" class="text-white-50">Terms of Service</a> | <a href="#" class="text-white-50">Privacy Statement</a></p></div></footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to pre-fill form fields from URL parameters (if coming from Gems page)
+        function preFillForm() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const title = urlParams.get('title');
+            const type = urlParams.get('type');
+            
+            const recTitleElement = document.getElementById('recTitle');
+            const recTypeElement = document.getElementById('recType');
+
+            if (title && recTitleElement) {
+                // Decode the title (e.g., handles spaces like 'The%20Matrix')
+                recTitleElement.value = decodeURIComponent(title);
+            }
+            if (type && recTypeElement) {
+                // Ensure the type value is a valid option before setting
+                if (Array.from(recTypeElement.options).some(option => option.value === type)) {
+                    recTypeElement.value = type;
+                }
+            }
+        }
+        
+        // Simple client-side form submission handler (does not send data, only shows success message)
+        document.getElementById('recommendationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const statusMessage = document.getElementById('statusMessage');
+            const recDetailsElement = document.getElementById('recDetails');
+            const details = recDetailsElement.value;
+            // Calculate word count robustly
+            const wordCount = details.split(/\s+/).filter(word => word.length > 0).length; 
+
+            // 1. Reset status message and field helper text before validation
+            statusMessage.classList.add('d-none');
+            statusMessage.classList.remove('alert-success', 'alert-danger');
+            // TRANSLATED HELPER TEXT
+            document.querySelector('#recDetails').nextElementSibling.innerHTML = 'Minimum 20 words suggested.';
+            
+            // 2. Validate minimal detail length (20 words)
+            if (wordCount < 20) {
+                // Show prominent error message in the status alert area
+                statusMessage.classList.remove('d-none');
+                statusMessage.classList.add('alert-danger');
+                // TRANSLATED ERROR MESSAGE
+                statusMessage.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i> Error: The description must be at least 20 words long. You have ' + wordCount + '!';
+
+                // Also show a temporary red hint below the textarea
+                const formText = recDetailsElement.nextElementSibling;
+                // TRANSLATED VALIDATION HINT
+                formText.innerHTML = '<span class="text-danger fw-bold">Minimum 20 words required.</span>';
+                
+                // Scroll to the message for visibility
+                statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                return; // Stop processing
+            }
+            
+            // 3. --- SUCCESS ---
+            
+            // Show success message and clear form
+            statusMessage.classList.remove('d-none', 'alert-danger');
+            statusMessage.classList.add('alert-success');
+            // TRANSLATED SUCCESS MESSAGE
+            statusMessage.innerHTML = 'Thank you! Your suggestion has been received and will be reviewed shortly.';
+            
+            this.reset();
+            
+            // Scroll to the success message
+            statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Hide message after a few seconds
+            setTimeout(() => {
+                statusMessage.classList.add('d-none');
+            }, 5000);
+        });
+
+        // Run pre-fill function when the page loads
+        document.addEventListener('DOMContentLoaded', preFillForm);
+    </script>
+</body>
+</html>
